@@ -1,0 +1,226 @@
+-- Step 1: Create Database
+CREATE DATABASE CollegeERP_DB;
+USE CollegeERP_DB;
+
+-- Step 2: Create Tables (Minimum 6 Tables with Primary & Foreign Keys)
+
+CREATE TABLE Departments (
+    Dept_ID INT PRIMARY KEY,
+    Dept_Name VARCHAR(50) NOT NULL,
+    HOD_Name VARCHAR(50) NOT NULL
+);
+-- Departments
+INSERT INTO Departments VALUES (1, 'Computer Science', 'Dr. Sharma');
+INSERT INTO Departments VALUES (2, 'Mechanical Engineering', 'Dr. Verma');
+INSERT INTO Departments VALUES (3, 'Business Administration', 'Dr. Gupta');
+select * from Departments;
+
+CREATE TABLE Faculty (
+    Faculty_ID INT PRIMARY KEY,
+    Faculty_Name VARCHAR(50) NOT NULL,
+    Email VARCHAR(100),
+    Dept_ID INT,
+    Salary DECIMAL(10,2),
+    FOREIGN KEY (Dept_ID) REFERENCES Departments(Dept_ID)
+);
+
+-- Faculty
+INSERT INTO Faculty VALUES (101, 'Prof. Amit', 'amit@college.com', 1, 75000.00);
+INSERT INTO Faculty VALUES (102, 'Prof. Priya', 'priya@college.com', 1, 72000.00);
+INSERT INTO Faculty VALUES (103, 'Prof. Rahul', 'rahul@college.com', 2, 68000.00);
+INSERT INTO Faculty VALUES (104, 'Prof. Neha', 'neha@college.com', 3, 70000.00);
+select * from Faculty;
+
+CREATE TABLE Courses (
+    Course_ID INT PRIMARY KEY,
+    Course_Name VARCHAR(50) NOT NULL,
+    Credits INT,
+    Dept_ID INT,
+    FOREIGN KEY (Dept_ID) REFERENCES Departments(Dept_ID)
+);
+
+INSERT INTO Courses VALUES (501, 'Data Structures', 4, 1);
+INSERT INTO Courses VALUES (502, 'Database Management', 4, 1);
+INSERT INTO Courses VALUES (503, 'Thermodynamics', 3, 2);
+INSERT INTO Courses VALUES (504, 'Financial Accounting', 3, 3);
+select * from Courses;
+
+CREATE TABLE Students (
+    Student_ID INT PRIMARY KEY,
+    Student_Name VARCHAR(50) NOT NULL,
+    Gender VARCHAR(10),
+    Enrollment_Date DATE,
+    Dept_ID INT,
+    Phone_Number VARCHAR(15),
+    FOREIGN KEY (Dept_ID) REFERENCES Departments(Dept_ID)
+);
+
+-- 20 Students Records
+INSERT INTO Students VALUES (1001, 'Aarav Patel', 'Male', '2024-07-15', 1, '9876543210');
+INSERT INTO Students VALUES (1002, 'Riya Singh', 'Female', '2024-07-15', 1, '9876543211');
+INSERT INTO Students VALUES (1003, 'Kabir Mehta', 'Male', '2024-07-16', 2, '9876543212');
+INSERT INTO Students VALUES (1004, 'Ananya Roy', 'Female', '2024-07-16', 3, '9876543213');
+INSERT INTO Students VALUES (1005, 'Rohan Sharma', 'Male', '2024-07-17', 1, '9876543214');
+INSERT INTO Students VALUES (1006, 'Neha Verma', 'Female', '2024-07-17', 2, '9876543215');
+INSERT INTO Students VALUES (1007, 'Vikram Malhotra', 'Male', '2024-07-18', 3, '9876543216');
+INSERT INTO Students VALUES (1008, 'Pooja Gupta', 'Female', '2024-07-18', 1, '9876543217');
+INSERT INTO Students VALUES (1009, 'Amit Kumar', 'Male', '2024-07-19', 2, '9876543218');
+INSERT INTO Students VALUES (1010, 'Sneha Joshi', 'Female', '2024-07-19', 3, '9876543219');
+INSERT INTO Students VALUES (1011, 'Manish Tiwari', 'Male', '2024-07-20', 1, '9876543220');
+INSERT INTO Students VALUES (1012, 'Divya Nair', 'Female', '2024-07-20', 2, '9876543221');
+INSERT INTO Students VALUES (1013, 'Kunal Sen', 'Male', '2024-07-21', 3, '9876543222');
+INSERT INTO Students VALUES (1014, 'Priya Das', 'Female', '2024-07-21', 1, '9876543223');
+INSERT INTO Students VALUES (1015, 'Siddharth Rao', 'Male', '2024-07-22', 2, '9876543224');
+INSERT INTO Students VALUES (1016, 'Tanvi Kulkarni', 'Female', '2024-07-22', 3, '9876543225');
+INSERT INTO Students VALUES (1017, 'Deepak Yadav', 'Male', '2024-07-23', 1, '9876543226');
+INSERT INTO Students VALUES (1018, 'Swati Deshmukh', 'Female', '2024-07-23', 2, '9876543227');
+INSERT INTO Students VALUES (1019, 'Rahul Nair', 'Male', '2024-07-24', 3, '9876543228');
+INSERT INTO Students VALUES (1020, 'Anjali Iyer', 'Female', '2024-07-24', 1, '9876543229');
+select * from Students;
+
+CREATE TABLE Attendance (
+    Attendance_ID INT PRIMARY KEY,
+    Student_ID INT,
+    Course_ID INT,
+    Total_Classes INT,
+    Classes_Attended INT,
+    FOREIGN KEY (Student_ID) REFERENCES Students(Student_ID),
+    FOREIGN KEY (Course_ID) REFERENCES Courses(Course_ID)
+);
+
+-- Attendance Data (20 Records)
+INSERT INTO Attendance VALUES (1, 1001, 501, 40, 36);
+INSERT INTO Attendance VALUES (2, 1002, 502, 40, 38);
+INSERT INTO Attendance VALUES (3, 1003, 503, 35, 30);
+INSERT INTO Attendance VALUES (4, 1004, 504, 38, 35);
+INSERT INTO Attendance VALUES (5, 1005, 501, 40, 39);
+INSERT INTO Attendance VALUES (6, 1006, 503, 35, 32);
+INSERT INTO Attendance VALUES (7, 1007, 504, 38, 31);
+INSERT INTO Attendance VALUES (8, 1008, 502, 40, 37);
+INSERT INTO Attendance VALUES (9, 1009, 503, 35, 33);
+INSERT INTO Attendance VALUES (10, 1010, 504, 38, 36);
+INSERT INTO Attendance VALUES (11, 1011, 501, 40, 34);
+INSERT INTO Attendance VALUES (12, 1012, 503, 35, 29);
+INSERT INTO Attendance VALUES (13, 1013, 504, 38, 37);
+INSERT INTO Attendance VALUES (14, 1014, 502, 40, 39);
+INSERT INTO Attendance VALUES (15, 1015, 503, 35, 31);
+INSERT INTO Attendance VALUES (16, 1016, 504, 38, 35);
+INSERT INTO Attendance VALUES (17, 1017, 501, 40, 28);
+INSERT INTO Attendance VALUES (18, 1018, 503, 35, 30);
+INSERT INTO Attendance VALUES (19, 1019, 504, 38, 36);
+INSERT INTO Attendance VALUES (20, 1020, 502, 40, 38);
+select * from Attendance;
+
+CREATE TABLE Exams (
+    Exam_ID INT PRIMARY KEY,
+    Student_ID INT,
+    Course_ID INT,
+    Exam_Name VARCHAR(50),
+    Marks_Obtained INT,
+    Max_Marks INT,
+    FOREIGN KEY (Student_ID) REFERENCES Students(Student_ID),
+    FOREIGN KEY (Course_ID) REFERENCES Courses(Course_ID)
+);
+
+-- Exams Data (20 Records)
+INSERT INTO Exams VALUES (1, 1001, 501, 'Mid-Term', 94, 100);
+INSERT INTO Exams VALUES (2, 1002, 502, 'Mid-Term', 96, 100);
+INSERT INTO Exams VALUES (3, 1003, 503, 'Mid-Term', 78, 100);
+INSERT INTO Exams VALUES (4, 1004, 504, 'Mid-Term', 92, 100);
+INSERT INTO Exams VALUES (5, 1005, 501, 'Mid-Term', 89, 100);
+INSERT INTO Exams VALUES (6, 1006, 503, 'Mid-Term', 82, 100);
+INSERT INTO Exams VALUES (7, 1007, 504, 'Mid-Term', 85, 100);
+INSERT INTO Exams VALUES (8, 1008, 502, 'Mid-Term', 91, 100);
+INSERT INTO Exams VALUES (9, 1009, 503, 'Mid-Term', 76, 100);
+INSERT INTO Exams VALUES (10, 1010, 504, 'Mid-Term', 88, 100);
+INSERT INTO Exams VALUES (11, 1011, 501, 'Mid-Term', 81, 100);
+INSERT INTO Exams VALUES (12, 1012, 503, 'Mid-Term', 74, 100);
+INSERT INTO Exams VALUES (13, 1013, 504, 'Mid-Term', 87, 100);
+INSERT INTO Exams VALUES (14, 1014, 502, 'Mid-Term', 95, 100);
+INSERT INTO Exams VALUES (15, 1015, 503, 'Mid-Term', 79, 100);
+INSERT INTO Exams VALUES (16, 1016, 504, 'Mid-Term', 84, 100);
+INSERT INTO Exams VALUES (17, 1017, 501, 'Mid-Term', 68, 100);
+INSERT INTO Exams VALUES (18, 1018, 503, 'Mid-Term', 75, 100);
+INSERT INTO Exams VALUES (19, 1019, 504, 'Mid-Term', 90, 100);
+INSERT INTO Exams VALUES (20, 1020, 502, 'Mid-Term', 93, 100);
+select * from Exams;
+
+-- DDL & DML Concept Demonstration
+ALTER TABLE Students ADD COLUMN Status VARCHAR(20) DEFAULT 'Active';
+UPDATE Students SET Status = 'Active' WHERE Student_ID >= 1001;
+DELETE FROM Students WHERE Student_ID = 9999;
+
+-- Querying with WHERE & ORDER BY
+SELECT Student_Name, Gender, Enrollment_Date 
+FROM Students 
+WHERE Gender = 'Female' 
+ORDER BY Student_Name ASC;
+
+-- Group By & Having Concepts
+SELECT Dept_ID, COUNT(*) AS Total_Students 
+FROM Students 
+GROUP BY Dept_ID 
+HAVING COUNT(*) > 5;
+
+-- Joins (Inner Join)
+SELECT s.Student_Name, d.Dept_Name, c.Course_Name 
+FROM Students s
+INNER JOIN Departments d ON s.Dept_ID = d.Dept_ID
+INNER JOIN Courses c ON d.Dept_ID = c.Dept_ID;
+
+-- Aggregate Functions
+SELECT AVG(Marks_Obtained) AS Avg_Marks,
+MAX(Marks_Obtained) AS Highest_Marks,
+MIN(Marks_Obtained) AS Lowest_Marks FROM Exams;
+
+-- Subquery Concept
+SELECT Student_Name FROM Students 
+WHERE Student_ID IN (SELECT Student_ID FROM Exams WHERE Marks_Obtained > 90);
+
+-- Report 1: Department-wise Total Students
+SELECT d.Dept_Name, COUNT(s.Student_ID) AS Total_Students
+FROM Departments d LEFT JOIN Students s ON d.Dept_ID = s.Dept_ID 
+GROUP BY d.Dept_Name;
+
+-- Report 2: Average Marks Obtained in Each Course
+SELECT c.Course_Name, AVG(e.Marks_Obtained) AS Average_Marks
+FROM Courses c JOIN Exams e ON c.Course_ID = e.Course_ID 
+GROUP BY c.Course_Name;
+
+-- Report 3: Top 5 Performing Students
+SELECT s.Student_Name, e.Marks_Obtained, e.Exam_Name
+FROM Students s JOIN Exams e ON s.Student_ID = e.Student_ID 
+ORDER BY e.Marks_Obtained DESC LIMIT 5;
+
+-- Report 4: Faculty List with Respective Departments
+SELECT d.Dept_Name, f.Faculty_Name, f.Email
+FROM Faculty f JOIN Departments d ON f.Dept_ID = d.Dept_ID;
+
+-- Report 5: Students with Attendance and Performance Details
+SELECT s.Student_Name, a.Classes_Attended, a.Total_Classes,
+ROUND((a.Classes_Attended * 100.0 / a.Total_Classes), 2) AS Attendance_Percentage
+FROM Attendance a JOIN Students s ON a.Student_ID = s.Student_ID;
+
+-- Report 6: Total Salary Expenditure per Department
+SELECT d.Dept_Name, SUM(f.Salary) AS Total_Salary_Expense
+FROM Departments d JOIN Faculty f ON d.Dept_ID = f.Dept_ID 
+GROUP BY d.Dept_Name;
+
+-- Report 7: Course Credits Overview by Department
+SELECT d.Dept_Name, c.Course_Name, c.Credits
+FROM Courses c JOIN Departments d ON c.Dept_ID = d.Dept_ID;
+
+-- Report 8: Students Enrolled After July 20, 2024
+SELECT Student_Name, Enrollment_Date, Gender, Phone_Number
+FROM Students WHERE Enrollment_Date >= '2024-07-20';
+
+-- Report 9: Maximum Marks Scored in Each Exam Type
+SELECT Exam_Name, MAX(Marks_Obtained) AS Highest_Score 
+FROM Exams GROUP BY Exam_Name;
+
+-- Report 10: Overall System Summary KPI Dashboard
+SELECT 
+    (SELECT COUNT(*) FROM Students) AS Total_Students,
+    (SELECT COUNT(*) FROM Faculty) AS Total_Faculty,
+    (SELECT COUNT(*) FROM Courses) AS Total_Courses,
+    (SELECT COUNT(*) FROM Departments) AS Total_Departments;
